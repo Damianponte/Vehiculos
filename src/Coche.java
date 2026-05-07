@@ -10,6 +10,9 @@ public class Coche extends Vehiculo implements  Vendible{
 
     public Coche(String marca, String modelo, double precioBase, int numeroPuertas, boolean electrico) {
         super(marca, modelo, precioBase);
+        if (numeroPuertas < 3) {
+            throw new IllegalArgumentException("el numero de puertas no puede ser menor a 3");
+        }
         this.numeroPuertas = numeroPuertas;
         this.electrico = electrico;
     }

@@ -9,7 +9,11 @@ public class Moto extends Vehiculo implements Vendible{
     private boolean deportiva;
 
     public Moto(String marca, String modelo, double precioBase, int cilindrada, boolean deportiva) {
+
         super(marca, modelo, precioBase);
+        if (precioBase < 0) {
+            throw new IllegalArgumentException("la cilindrada no puede ser negativo");
+        }
         this.cilindrada = cilindrada;
         this.deportiva = deportiva;
 

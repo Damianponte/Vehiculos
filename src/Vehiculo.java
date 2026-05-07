@@ -16,6 +16,10 @@ public abstract class Vehiculo {
 
 
     public Vehiculo(String marca, String modelo, double precioBase) {
+        if (precioBase < 0) {
+            throw new IllegalArgumentException("El precio base no puede ser negativo");
+        }
+
         this.marca = marca;
         this.modelo = modelo;
         this.precioBase = precioBase;
